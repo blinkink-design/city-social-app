@@ -1442,7 +1442,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#ffd2e6 0,transparent 52%),r
 <div class="wallet-balance-card credit-balance"><span class="blinkora-credit-mark" aria-label="BLINKORA Credits">B<sup>$</sup></span><small>Credits</small><strong id="walletCoinsBalance">0</strong></div>
 </div>
 <div class="wallet-action-grid">
-<button class="wallet-action recharge-action" type="button" onclick="navigate('store')"><span>💎</span><strong>Store</strong><small>Buy Diamonds</small></button>
+<button class="wallet-action recharge-action" type="button" onclick="navigate('store')"><span>💎</span><strong>Recharge</strong><small>Go to the Store to buy Diamonds</small></button>
+<button class="wallet-action exchange-action" type="button" onclick="navigate('exchangePage')"><span>🔄</span><strong>Exchange</strong><small>Exchange Credits for Diamonds</small></button>
 <button class="wallet-action withdraw-action" type="button" onclick="navigate('withdrawPage')"><span>🏦</span><strong>Withdraw</strong><small>Transfer eligible Credits to your bank or supported payout account</small></button>
 </div>
 <div class="card wallet-info-card"><h3>How Diamonds and Credits work</h3><p>Buy Diamonds in the Store and spend them to send gifts. When you receive eligible gifts, you earn Credits.</p></div>
@@ -1452,6 +1453,16 @@ body{background:radial-gradient(ellipse at 50% -18%,#ffd2e6 0,transparent 52%),r
 <details><summary>Can I withdraw Credits?</summary><p>Credits will be transferable to a bank or supported payout account when the secure payout service is connected.</p></details>
 </div>
 <p class="wallet-preview-note">Preview only: balances, purchases and payouts are not connected to a secure account ledger yet. No money or Credits are transferred by this screen.</p>
+</section>
+<section class="page" id="exchangePage">
+<div class="heading"><h1>Exchange</h1><button class="secondary" onclick="navigate('walletPage')">← Back to wallet</button></div>
+<div class="card wallet-subpage-card"><h3>Exchange Credits for Diamonds</h3><p>Use eligible Credits earned from gifts to receive Diamonds.</p><div class="exchange-rate-list" aria-label="Choose a Credits to Diamonds exchange package">
+  <button class="exchange-option" type="button" onclick="requestCreditExchange(100,55,this)"><strong><span class="blinkora-credit-mark">B<sup>$</sup></span> 100 Credits</strong><span>→</span><b>💎 55 Diamonds</b></button>
+  <button class="exchange-option" type="button" onclick="requestCreditExchange(200,110,this)"><strong><span class="blinkora-credit-mark">B<sup>$</sup></span> 200 Credits</strong><span>→</span><b>💎 110 Diamonds</b></button>
+  <button class="exchange-option" type="button" onclick="requestCreditExchange(500,275,this)"><strong><span class="blinkora-credit-mark">B<sup>$</sup></span> 500 Credits</strong><span>→</span><b>💎 275 Diamonds</b></button>
+  <button class="exchange-option" type="button" onclick="requestCreditExchange(1000,550,this)"><strong><span class="blinkora-credit-mark">B<sup>$</sup></span> 1,000 Credits</strong><span>→</span><b>💎 550 Diamonds</b></button>
+</div>
+<p class="wallet-preview-note">Exchange rates shown are a preview. The secure wallet service must be connected before Credits can be deducted or Diamonds added.</p></div>
 </section>
 <section class="page" id="withdrawPage">
 <div class="heading"><h1>Withdraw</h1><button class="secondary" onclick="navigate('walletPage')">← Back to wallet</button></div>
@@ -1607,10 +1618,11 @@ function closeHomeLiveRoom(){const modal=document.getElementById('homeRoomPrevie
 function setHomeLiveFilter(mode,button){document.querySelectorAll('[data-home-filter]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('#homeLiveGrid [data-live-kind]').forEach(card=>{card.hidden=mode!=='rooms'&&!card.dataset.liveKind.split(' ').includes(mode);});}
 function setFeedMode(mode,button){document.querySelectorAll('[data-feed-mode]').forEach(b=>b.classList.toggle('active',b===button));const names={hot:'Hot moments',popular:'Popular creators',following:'People you follow',realtime:'Live right now',chat:'Just chatting'};showToast(names[mode]+' selected');if(mode==='realtime'||mode==='chat')document.querySelector('.live-strip-head').scrollIntoView({behavior:'smooth',block:'center'});}
 function startLive(){if(window.blinkoraGuestMode){showToast('Create an account before starting a live video 💗');return}navigate('live');showToast('Live studio preview — camera and streaming will connect later.');}
-const pages=['home','explore','live','messages','profile','settingsPage','store','walletPage','withdrawPage','activities','hostCenter','vipPage','helpUsPage','needHelpPage','contactUsPage','askQuestionPage','feedbackPage'];
+const pages=['home','explore','live','messages','profile','settingsPage','store','walletPage','exchangePage','withdrawPage','activities','hostCenter','vipPage','helpUsPage','needHelpPage','contactUsPage','askQuestionPage','feedbackPage'];
 function navigate(page){pages.forEach(p=>{const section=document.getElementById(p);if(section)section.classList.toggle('active',p===page)});document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 
+function requestCreditExchange(credits,diamonds,button){const balance=Number(document.getElementById('walletCoinsBalance')?.textContent||0);if(balance<credits){showToast('Not enough Credits. You need '+credits.toLocaleString()+' Credits to get '+diamonds.toLocaleString()+' Diamonds.');return}showToast('Your Credits balance is sufficient. Secure exchange processing will be enabled when the BLINKORA wallet service is connected; no Credits have been deducted and no Diamonds have been added yet.')}
 function submitSupportMessage(event,kind){event.preventDefault();const form=event.currentTarget;const data=Object.fromEntries(new FormData(form).entries());const item={kind,...data,createdAt:new Date().toISOString()};try{const key='blinkoraSupportMessages';const saved=JSON.parse(localStorage.getItem(key)||'[]');saved.push(item);localStorage.setItem(key,JSON.stringify(saved));form.reset();showToast(kind+' saved in this preview. Live support delivery is not connected yet.')}catch(error){showToast('Could not save this message on this device. Please try again.')}}
 function showToast(message){const old=document.querySelector('.toast');if(old)old.remove();const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
 function likePost(button){const liked=button.classList.toggle('liked');const count=button.querySelector('span');if(count)count.textContent=Math.max(0,Number(count.textContent)+(liked?1:-1));button.firstChild.textContent=liked?'♥ ':'♡ '}
@@ -1991,4 +2003,18 @@ function applyForRole(role){showProfileInfo('Apply to '+role,'Your application f
 #store .store-coin-emblem .blinkora-coin-b{font-size:36px!important;text-shadow:0 3px 12px #fff4}
 #store .store-package-coin{display:grid;place-items:center;font-size:29px!important;background:transparent!important;box-shadow:none!important}
 #store .store-package b{font-size:11px!important}
+</style>
+<style id="blinkora-wallet-blue-diamonds-yellow-credits">
+#walletPage .diamond-balance{background:linear-gradient(145deg,#d9efff,#91c9f0 58%,#4c91d0)!important;color:#123e68!important}
+#walletPage .credit-balance{background:linear-gradient(145deg,#fff0b5,#edc34e 58%,#d89a28)!important;color:#674500!important}
+#walletPage .credit-balance .blinkora-credit-mark{border-color:#9b6b16;background:radial-gradient(circle at 30% 25%,#fff5bf,#edc34e 58%,#c48720);color:#674000}
+#walletPage .wallet-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#walletPage .recharge-action{background:linear-gradient(145deg,#d9efff,#91c9f0)!important;color:#164b78!important}
+#walletPage .exchange-action{background:linear-gradient(145deg,#e9e0ff,#c2a8ef)!important;color:#49316e!important}
+#walletPage .withdraw-action{background:linear-gradient(145deg,#fff0b5,#edc34e)!important;color:#674500!important}
+#exchangePage .exchange-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#eff8ff,#d6eaff)!important;border:1px solid #9bc9ed!important;color:#164b78!important}
+#exchangePage .exchange-option strong,#exchangePage .exchange-option b{font-size:17px;color:#164b78!important}
+#exchangePage .exchange-option .blinkora-credit-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px double #9b6b16;background:linear-gradient(145deg,#fff0b5,#edc34e);font-family:Georgia,serif;font-size:15px;font-weight:1000;color:#674000;vertical-align:middle}
+#exchangePage .exchange-option .blinkora-credit-mark sup{font:1000 7px Arial,sans-serif}
+@media(max-width:650px){#walletPage .wallet-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}#walletPage .wallet-action{padding:7px!important}#walletPage .wallet-action strong{font-size:13px}}
 </style>
