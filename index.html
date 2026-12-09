@@ -1471,7 +1471,7 @@ function navigate(page){pages.forEach(p=>{const section=document.getElementById(
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 function showToast(message){const old=document.querySelector('.toast');if(old)old.remove();const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
 function likePost(button){const liked=button.classList.toggle('liked');const count=button.querySelector('span');if(count)count.textContent=Math.max(0,Number(count.textContent)+(liked?1:-1));button.firstChild.textContent=liked?'♥ ':'♡ '}
-function follow(button){if(window.blinkoraGuestMode){showToast('Sign in or create an account to follow people 💗');return}const yes=button.textContent==='Following';button.textContent=yes?'Follow':'Following';button.style.background=yes?'#9b75ff18':'#f45ca820';button.style.color=yes?'#cbb9ff':'#ff9acb';if(!yes)recordBlinkoraActivity('You followed a member','Your follow is saved in this browser preview.')}
+function follow(button){const yes=button.textContent==='Following';button.textContent=yes?'Follow':'Following';button.style.background=yes?'#9b75ff18':'#f45ca820';button.style.color=yes?'#cbb9ff':'#ff9acb';if(!yes)recordBlinkoraActivity('You followed a member','Your follow is saved in this browser preview.')}
 function openComposer(){document.getElementById('composerModal').classList.add('open');document.getElementById('postText').focus()}
 function openExploreComposer(){navigate('explore');openComposer()}
 function closeComposer(){document.getElementById('composerModal').classList.remove('open')}
