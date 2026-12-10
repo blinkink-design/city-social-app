@@ -1705,7 +1705,7 @@ function closeHomeLiveRoom(){const modal=document.getElementById('homeRoomPrevie
 
 function setHomeLiveFilter(mode,button){document.querySelectorAll('[data-home-filter]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('#homeLiveGrid [data-live-kind]').forEach(card=>{card.hidden=mode!=='rooms'&&!card.dataset.liveKind.split(' ').includes(mode);});}
 function setFeedMode(mode,button){document.querySelectorAll('[data-feed-mode]').forEach(b=>b.classList.toggle('active',b===button));const names={hot:'Hot moments',popular:'Popular creators',following:'People you follow',realtime:'Live right now',chat:'Just chatting'};showToast(names[mode]+' selected');if(mode==='realtime'||mode==='chat')document.querySelector('.live-strip-head').scrollIntoView({behavior:'smooth',block:'center'});}
-function startLive(){if(window.blinkoraGuestMode){showToast('Create an account before starting a live video 💗');return}openLiveStudio();}
+function startLive(){openLiveStudio();}
 const pages=['home','explore','live','messages','profile','settingsPage','store','walletPage','exchangePage','withdrawPage','activities','hostCenter','vipPage','helpUsPage','needHelpPage','contactUsPage','askQuestionPage','feedbackPage'];
 function navigate(page){pages.forEach(p=>{const section=document.getElementById(p);if(section)section.classList.toggle('active',p===page)});document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
