@@ -2018,6 +2018,31 @@ function applyForRole(role){showProfileInfo('Apply to '+role,'Your application f
 .support-page details p{margin-bottom:0}
 @media(max-width:620px){.support-page .support-card{padding:16px}}
 </style>
+<div class="blinkora-assistant-launcher"><button type="button" onclick="toggleBlinkoraAssistant(true)" aria-label="Open BLINKORA Assistant">💬<span>Ask BLINKORA</span></button></div>
+<section class="blinkora-assistant-panel" id="blinkoraAssistantPanel" aria-label="BLINKORA Assistant" aria-hidden="true">
+ <header class="blinkora-assistant-head"><div class="blinkora-assistant-avatar">✨</div><div><strong>BLINKORA Assistant</strong><small>Quick help · Preview mode</small></div><button type="button" onclick="toggleBlinkoraAssistant(false)" aria-label="Close assistant">×</button></header>
+ <div class="blinkora-assistant-disclaimer">I can help with common BLINKORA questions. I’m using built-in answers for now; live AI and human support are not connected yet.</div>
+ <div class="blinkora-assistant-chat" id="blinkoraAssistantChat" aria-live="polite"><div class="blinkora-assistant-bubble assistant">Hi! 💗 I’m here to help. What would you like to know?</div><div class="blinkora-assistant-quick"><button type="button" onclick="askBlinkoraAssistant('What are Diamonds and Credits?')">Diamonds & Credits</button><button type="button" onclick="askBlinkoraAssistant('How do I delete a post?')">Delete a post</button><button type="button" onclick="askBlinkoraAssistant('How do I start a live video?')">Live video</button><button type="button" onclick="askBlinkoraAssistant('How can I contact support?')">Contact support</button></div></div>
+ <form class="blinkora-assistant-compose" onsubmit="sendBlinkoraAssistantMessage(event)"><input id="blinkoraAssistantInput" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Ask a question"><button class="primary" type="submit">Send</button></form>
+</section>
+<script>
+function toggleBlinkoraAssistant(open){const panel=document.getElementById('blinkoraAssistantPanel');if(!panel)return;panel.classList.toggle('open',!!open);panel.setAttribute('aria-hidden',open?'false':'true');if(open)setTimeout(()=>document.getElementById('blinkoraAssistantInput')?.focus(),50)}
+function addBlinkoraAssistantMessage(text,kind){const chat=document.getElementById('blinkoraAssistantChat');if(!chat)return;const bubble=document.createElement('div');bubble.className='blinkora-assistant-bubble '+kind;bubble.textContent=text;chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight}
+function askBlinkoraAssistant(question){const input=document.getElementById('blinkoraAssistantInput');if(input)input.value=question;sendBlinkoraAssistantMessage(new Event('submit',{cancelable:true}))}
+function sendBlinkoraAssistantMessage(event){event.preventDefault();const input=document.getElementById('blinkoraAssistantInput');const question=String(input?.value||'').trim();if(!question)return;input.value='';addBlinkoraAssistantMessage(question,'member');const q=question.toLowerCase();let answer='';
+if(/diamond|credit|wallet|exchange|withdraw|transfer|gift|recharge/.test(q))answer='Diamonds are used to send gifts. Credits are earned from eligible gifts you receive. Exchange, withdrawals and real wallet transfers are not active yet; the wallet service must be connected first.';
+else if(/delete.*post|post.*delete|remove.*post/.test(q))answer='Open My Profile, choose Posts, tap Delete on your post, and confirm. In this preview, the deletion is saved on this device only.';
+else if(/delete.*account|account.*delete/.test(q))answer='Permanent account deletion is not available in this preview yet. When account services are connected, support will need to verify your request and handle it securely.';
+else if(/like|heart/.test(q))answer='Tap the heart under a post to like it. Tap it again to remove your like. Likes currently work only in this browser preview.';
+else if(/live|broadcast|camera|watch/.test(q))answer='Go Live currently opens a preview. Real broadcasting and watching member streams need a connected video service and member backend.';
+else if(/profile|photo|picture|cover/.test(q))answer='Open My Profile. Use the profile photo or cover photo controls to update your appearance. Changes in this preview are saved on this device only.';
+else if(/vip|subscription|membership/.test(q))answer='BLINKORA VIP has monthly and yearly plan previews. Secure checkout and membership activation are not connected yet, so choosing a plan will not charge you.';
+else if(/contact|support|human|person|help|problem|report/.test(q))answer='You can use Contact Us or Ask a Question from the Help section. Those forms currently save on this device and are not delivered to a support team yet.';
+else answer='I don’t have a reliable built-in answer for that yet. Please send it through Ask a Question so it can be reviewed when the BLINKORA support inbox is connected.';
+addBlinkoraAssistantMessage(answer,'assistant');
+if(/reliable built-in answer/.test(answer)){const chat=document.getElementById('blinkoraAssistantChat');const link=document.createElement('button');link.type='button';link.className='blinkora-assistant-escalate';link.textContent='Go to Ask a Question';link.onclick=()=>{toggleBlinkoraAssistant(false);navigate('askQuestionPage')};chat.appendChild(link);chat.scrollTop=chat.scrollHeight}
+}
+</script>
 </body></html><style id="blinkora-diamonds-credits-system">
 #walletPage .diamond-balance{background:linear-gradient(145deg,#f3d9ff,#b68be9 55%,#8d67d1)!important;color:#39205f!important}
 #walletPage .credit-balance{background:linear-gradient(145deg,#ffe6a5,#e6ae3d 58%,#b87520)!important;color:#613a08!important}
@@ -2040,4 +2065,15 @@ function applyForRole(role){showProfileInfo('Apply to '+role,'Your application f
 #exchangePage .exchange-option .blinkora-credit-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px double #9b6b16;background:linear-gradient(145deg,#fff0b5,#edc34e);font-family:Georgia,serif;font-size:15px;font-weight:1000;color:#674000;vertical-align:middle}
 #exchangePage .exchange-option .blinkora-credit-mark sup{font:1000 7px Arial,sans-serif}
 @media(max-width:650px){#walletPage .wallet-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}#walletPage .wallet-action{padding:7px!important}#walletPage .wallet-action strong{font-size:13px}}
+</style>
+
+<style id="blinkora-assistant-widget">
+.blinkora-assistant-launcher{position:fixed;right:22px;bottom:24px;z-index:25}.blinkora-assistant-launcher button{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:12px 17px;background:linear-gradient(110deg,#e83e83,#a74bc2);color:#fff;font-weight:800;box-shadow:0 8px 26px #a92c6740}.blinkora-assistant-launcher button:first-letter{font-size:19px}
+.blinkora-assistant-panel{display:none;position:fixed;right:22px;bottom:82px;z-index:26;width:min(380px,calc(100vw - 28px));height:min(570px,calc(100dvh - 120px));min-height:360px;flex-direction:column;overflow:hidden;border:1px solid #e8bfd2;border-radius:20px;background:#fffafd;box-shadow:0 18px 60px #57233c35;color:#542235}.blinkora-assistant-panel.open{display:flex}
+.blinkora-assistant-head{display:flex;align-items:center;gap:10px;padding:14px;background:linear-gradient(110deg,#ffe4ef,#f4e5ff);border-bottom:1px solid #f2c9da}.blinkora-assistant-avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f7b7d3,#c7a2ed);font-size:20px}.blinkora-assistant-head>div:nth-child(2){display:grid;flex:1}.blinkora-assistant-head small{font-size:11px;color:#986779}.blinkora-assistant-head>button{border:0;background:transparent;font-size:25px;color:#81536a}
+.blinkora-assistant-disclaimer{padding:10px 13px;background:#fff4f8;color:#8b6375;font-size:11px;line-height:1.45;border-bottom:1px solid #f5dce6}
+.blinkora-assistant-chat{display:flex;flex:1;flex-direction:column;gap:10px;padding:14px;overflow:auto}.blinkora-assistant-bubble{max-width:90%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.blinkora-assistant-bubble.assistant{align-self:flex-start;background:#f5eafa;color:#593b70;border:1px solid #ead8f1}.blinkora-assistant-bubble.member{align-self:flex-end;background:#e83e83;color:#fff}
+.blinkora-assistant-quick{display:flex;flex-wrap:wrap;gap:7px}.blinkora-assistant-quick button,.blinkora-assistant-escalate{border:1px solid #e8bfd2;border-radius:999px;background:#fff5f9;color:#92395f;padding:7px 10px;font-size:11px;font-weight:700}.blinkora-assistant-escalate{align-self:flex-start;border-radius:10px;background:#f3e8ff;color:#633b86}
+.blinkora-assistant-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #f2c9da}.blinkora-assistant-compose input{flex:1;min-width:0;border:1px solid #edc7d7;border-radius:12px;padding:10px;background:#fff7fa;color:#542235}.blinkora-assistant-compose .primary{padding:9px 13px}
+@media(max-width:600px){.blinkora-assistant-launcher{right:13px;bottom:82px}.blinkora-assistant-panel{right:10px;bottom:140px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 170px))}}
 </style>
