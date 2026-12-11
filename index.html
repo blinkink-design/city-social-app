@@ -1411,7 +1411,21 @@ body.blinkora-live-camera-open.live-session-active .live-mode-details{display:no
 .live-seat-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 .live-seat-option{min-height:42px;border:1px solid #ffffff85;border-radius:11px;background:#241a29;color:#fff;font-size:13px;font-weight:800}
 .live-seat-option.selected{border:2px solid #ff7db5;background:#9c2c68;color:#fff;box-shadow:0 0 0 2px #ff7db533}
-</style></head>
+</style><style id="blinkora-live-studio-tools-v1">
+.live-demo-audience{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 76px);left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 34px));padding:9px 11px;border:1px solid #ffffff50;border-radius:16px;background:#170e19b8;color:#fff;backdrop-filter:blur(12px);pointer-events:auto}
+.live-demo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px}.live-demo-top>span{font-size:9px;letter-spacing:.8px;color:#ffd2e4;font-weight:850}.live-demo-top strong{font-size:11px}.live-demo-chat{display:grid;gap:3px;margin:6px 0;font-size:11px;color:#fff0f6}.live-demo-actions{display:flex;gap:7px}.live-demo-actions button{border:1px solid #ffffff48;border-radius:999px;background:#ffffff1a;color:#fff;padding:5px 10px;font-size:10px;font-weight:750}
+.live-tool-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;width:min(560px,96vw)}
+.live-tool-row button{border:1px solid #ffffff75;border-radius:999px;background:#1a101fc9;color:#fff;padding:7px 10px;font-size:11px;font-weight:750;box-shadow:0 3px 12px #0004;backdrop-filter:blur(10px)}
+.live-tool-row button:active,.live-tool-row button.selected{background:#a52e67;border-color:#ff9bc3}
+.live-tool-panel{width:min(440px,94vw);max-height:24vh;overflow:auto;padding:11px 13px;border:1px solid #ffffff70;border-radius:15px;background:#170e1eeF;color:#fff;box-shadow:0 5px 20px #0005;text-align:left}
+.live-tool-panel[hidden]{display:none!important}.live-tool-panel h3{margin:0 0 7px;font-size:13px}.live-tool-panel p{margin:5px 0;font-size:11px;color:#f6dce9;line-height:1.45}.live-tool-panel label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:11px}.live-tool-panel input[type=range]{width:58%;accent-color:#f36fa9}.live-tool-options{display:flex;gap:7px;flex-wrap:wrap}.live-tool-options button{border:1px solid #ffffff70;border-radius:10px;padding:7px 10px;background:#ffffff16;color:#fff;font-size:11px}
+.live-tool-panel .live-tool-note{font-size:10px;color:#ffd4e6}
+body.blinkora-live-camera-open.live-session-active .live-demo-audience{display:block}
+body.blinkora-live-camera-open.live-session-active .live-camera-bottom{gap:7px;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+body.blinkora-live-camera-open.live-session-active .live-demo-audience{top:calc(env(safe-area-inset-top) + 72px)}
+@media(max-width:480px){.live-demo-audience{top:calc(env(safe-area-inset-top) + 70px);width:min(330px,calc(100vw - 24px));padding:8px 9px}.live-tool-row{gap:5px}.live-tool-row button{padding:6px 8px;font-size:10px}.live-tool-panel{max-height:22vh;padding:9px 10px}}
+</style>
+</head>
 
 <body>
 <section class="splash-screen" id="splashScreen" aria-label="BLINKORA"><img class="splash-full-image" src="blinkora-kitty.jpg" alt="BLINKORA's white crowned kitty holding a glowing purple and pink heart"></section><section class="welcome-screen blinkora-welcome" id="welcomeScreen" aria-label="Welcome to BLINKORA">
@@ -1679,7 +1693,10 @@ body.blinkora-live-camera-open.live-session-active .live-mode-details{display:no
   <button class="live-camera-exit" id="liveCameraExit" type="button" onclick="closeBlinkoraMediaModal('liveStudioPage')" aria-label="Close camera">×</button>
   <button class="live-camera-switch" id="liveCameraSwitch" type="button" onclick="switchBlinkoraCamera()" aria-label="Switch between front and rear camera" title="Flip camera">↻</button>
   <div class="live-camera-stage blinkora-live-preview-stage"><video id="liveCameraPreview" autoplay muted playsinline></video><div id="liveCameraPlaceholder"><span>📷</span><b>Opening camera…</b><small>Allow camera access to continue.</small></div></div>
+  <div class="live-demo-audience" id="liveDemoAudience" aria-label="Sample live audience"><div class="live-demo-top"><span>DEMO · SAMPLE ACTIVITY</span><strong>👁 <b id="liveDemoViewerCount">12</b> viewers</strong></div><div class="live-demo-chat" id="liveDemoChat"><span>💬 Welcome to the live!</span><span>💬 Hello everyone 👋</span><span id="liveDemoGiftLine">🎁 Sample gift activity</span></div><div class="live-demo-actions"><button type="button" onclick="addBlinkoraDemoLike()">♡ <b id="liveDemoLikeCount">24</b> likes</button><button type="button" onclick="toggleLiveToolPanel('gifts')">🎁 Gifts</button></div></div>
   <div class="live-camera-bottom">
+   <div class="live-tool-row" id="liveToolRow" aria-label="Camera and live tools"><button type="button" onclick="toggleLiveToolPanel('beauty')">✨ Beauty</button><button type="button" onclick="toggleLiveToolPanel('lighting')">☀ Lighting</button><button type="button" onclick="toggleLiveToolPanel('filters')">◈ Filters</button><button type="button" onclick="toggleLiveToolPanel('appearance')">☺ Appearance</button><button type="button" id="liveCameraPause" onclick="toggleLiveCameraPause()">◉ Camera</button><button type="button" onclick="toggleLiveToolPanel('gifts')">🎁 Gifts</button></div>
+   <div class="live-tool-panel" id="liveToolPanel" hidden aria-live="polite"></div>
    <div class="live-studio-status" id="liveStudioStatus" role="status">Opening your rear camera…</div>
    <div class="live-mode-choices" id="liveModeChoices" aria-label="Choose who can join your live">
     <button type="button" class="live-mode-choice selected" data-live-mode="public" onclick="selectLiveAudienceMode('public',this)"><strong>Go Live Now</strong><small>Public · Everyone</small></button>
@@ -2225,6 +2242,21 @@ else answer='That’s a good question! 💗 I don’t have a confirmed answer fo
 addBlinkoraAssistantMessage(answer,'assistant');
 if(/reliable built-in answer/.test(answer)){const chat=document.getElementById('blinkoraAssistantChat');const link=document.createElement('button');link.type='button';link.className='blinkora-assistant-escalate';link.textContent='Go to Ask a Question';link.onclick=()=>{toggleBlinkoraAssistant(false);navigate('askQuestionPage')};chat.appendChild(link);chat.scrollTop=chat.scrollHeight}
 }
+
+let blinkoraDemoLikes=24;let blinkoraLiveCameraPaused=false;let blinkoraBeautyLevel=35;let blinkoraLightLevel=50;
+function toggleLiveToolPanel(kind){const panel=document.getElementById('liveToolPanel');if(!panel)return;if(!panel.hidden&&panel.dataset.kind===kind){panel.hidden=true;panel.dataset.kind='';return}panel.dataset.kind=kind;panel.hidden=false;document.querySelectorAll('.live-tool-row button').forEach(b=>b.classList.remove('selected'));const labels={beauty:'Beauty',lighting:'Lighting',filters:'Filters',appearance:'Appearance',gifts:'Gifts'};const trigger=[...document.querySelectorAll('.live-tool-row button')].find(b=>b.textContent.toLowerCase().includes(labels[kind]?.toLowerCase()||'__none__'));if(trigger)trigger.classList.add('selected');
+if(kind==='beauty')panel.innerHTML='<h3>✨ Beauty</h3><label>Soft glow <input type="range" min="0" max="100" value="'+blinkoraBeautyLevel+'" oninput="setBlinkoraBeauty(this.value)"></label><p>Adjusts a gentle preview enhancement. It does not change or store your photo.</p>';
+else if(kind==='lighting')panel.innerHTML='<h3>☀ Lighting</h3><label>Brightness <input type="range" min="70" max="145" value="'+blinkoraLightLevel+'" oninput="setBlinkoraLighting(this.value)"></label><p>Adjust the camera preview brightness.</p>';
+else if(kind==='filters')panel.innerHTML='<h3>◈ Filters</h3><div class="live-tool-options"><button onclick="setBlinkoraLiveFilter(\'none\')">Natural</button><button onclick="setBlinkoraLiveFilter(\'warm\')">Warm</button><button onclick="setBlinkoraLiveFilter(\'rosy\')">Rosy</button><button onclick="setBlinkoraLiveFilter(\'soft\')">Soft</button></div><p>Filters affect only your local camera preview.</p>';
+else if(kind==='appearance')panel.innerHTML='<h3>☺ Appearance</h3><p>Face-shape and feature adjustments need a dedicated face-tracking effect. I have not added a fake reshape control that would not work.</p><p class="live-tool-note">We can add real face-shape options when the compatible effect is selected.</p>';
+else if(kind==='gifts')panel.innerHTML='<h3>🎁 Live Gifts</h3><p>Your gift area is ready for your gift designs. The gift artwork, names and Diamond prices should match the pictures you want to use.</p><p class="live-tool-note">No gifts are sent and no Diamonds are spent in this preview.</p>';
+}
+function setBlinkoraBeauty(value){blinkoraBeautyLevel=Number(value);applyBlinkoraPreviewLook()}
+function setBlinkoraLighting(value){blinkoraLightLevel=Number(value);applyBlinkoraPreviewLook()}
+function applyBlinkoraPreviewLook(){const video=document.getElementById('liveCameraPreview');if(!video)return;const beauty=1+blinkoraBeautyLevel/500;const brightness=blinkoraLightLevel/100;video.style.filter='brightness('+brightness+') saturate('+beauty+') contrast(1.02)'}
+function setBlinkoraLiveFilter(kind){const video=document.getElementById('liveCameraPreview');if(!video)return;const filters={none:'',warm:'sepia(.16) saturate(1.18)',rosy:'sepia(.1) hue-rotate(320deg) saturate(1.22)',soft:'brightness(1.06) saturate(1.08)'};video.style.filter=(filters[kind]||'')+' brightness('+(blinkoraLightLevel/100)+')';document.querySelectorAll('.live-tool-options button').forEach(b=>b.classList.toggle('selected',b.textContent.toLowerCase()===kind))}
+function toggleBlinkoraDemoLike(){blinkoraDemoLikes++;const count=document.getElementById('liveDemoLikeCount');if(count)count.textContent=blinkoraDemoLikes}
+function toggleLiveCameraPause(){const video=document.getElementById('liveCameraPreview'),button=document.getElementById('liveCameraPause');const track=video?.srcObject?.getVideoTracks?.()[0];if(!track)return;blinkoraLiveCameraPaused=!blinkoraLiveCameraPaused;track.enabled=!blinkoraLiveCameraPaused;if(button){button.textContent=blinkoraLiveCameraPaused?'◌ Camera off':'◉ Camera';button.classList.toggle('selected',blinkoraLiveCameraPaused)}}
 </script>
 </body></html><style id="blinkora-diamonds-credits-system">
 #walletPage .diamond-balance{background:linear-gradient(145deg,#f3d9ff,#b68be9 55%,#8d67d1)!important;color:#39205f!important}
